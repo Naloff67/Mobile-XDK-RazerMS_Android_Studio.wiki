@@ -1,4 +1,4 @@
-### Welcome to the Mobile-XDK-RazerMS_Android_Studio wiki!
+**Welcome to the Mobile-XDK-RazerMS_Android_Studio wiki!** 
 
 ## How to install !
 

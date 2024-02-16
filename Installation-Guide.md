@@ -37,7 +37,7 @@ dependencies {
     implementation 'com.github.RazerMS:Mobile-XDK-RazerMS_Android_Library:<version>'
 }
 
-```
+```12
 
 #### Sample :
 

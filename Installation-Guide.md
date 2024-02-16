@@ -52,6 +52,13 @@ dependencies {
 
 5. Add the `import com.molpay.molpayxdk.MOLPayActivity;` to your `MainActivity.java`
 
+```
+import com.molpay.molpayxdk.MOLPayActivity;
+
+```
+
+#### Sample : 
+
 ![image](https://github.com/Naloff67/Mobile-XDK-RazerMS_Android_Studio/assets/89504625/3db3c6e3-7a7b-494d-8338-dc305b6c0130)
 
 

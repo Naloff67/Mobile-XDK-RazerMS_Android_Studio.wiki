@@ -2,18 +2,20 @@
 
 ## How to install !
 
-1. first thing's first; Navigate to your Project Directory, edit your `build.gradle` : 
+1. first thing's first; Navigate to your Project Directory, edit your `build.gradle`(Module: app)  and `settings.gradle`: 
 
 There are 2 files you need to add, below is an example of the files : 
 
 
 #### Sample :
-![image](https://github.com/Naloff67/Mobile-XDK-RazerMS_Android_Studio/assets/89504625/3efc0a62-bf27-4ef8-9f14-9d7bfd4961c3)
 
-2. In your `build.gradle`(Project) add `maven { url 'https://jitpack.io' }` to `allprojects` method. 
+![image](https://github.com/Naloff67/Mobile-XDK-RazerMS_Android_Studio/assets/89504625/e1c068a7-7ae6-4ee1-9266-5bf7ccec2f57)
+
+2. In your `settings.gradle`, add `maven { url 'https://jitpack.io' }` to `dependencyResolutionManagement` method. 
 
 ```
-allprojects {
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         ...
         maven { url 'https://jitpack.io' }
@@ -24,7 +26,7 @@ allprojects {
 
 #### Sample :
 
-![image](https://github.com/Naloff67/Mobile-XDK-RazerMS_Android_Studio/assets/89504625/d913f868-2e43-497e-a04c-915c64af4bfa)
+![image](https://github.com/Naloff67/Mobile-XDK-RazerMS_Android_Studio/assets/89504625/2bd3640c-5d2d-43ec-8041-a3fcab073e2b)
 
 3. In your `build.gradle`(Module) add `implementation 'com.github.RazerMS:Mobile-XDK-RazerMS_Android_Library:<version>` to `dependencies` method.
 
@@ -84,13 +86,14 @@ HashMap<String, Object> paymentDetails = new HashMap<>();
     paymentDetails.put(MOLPayActivity.mp_verification_key, "<vkey123>");
 
     // Mandatory String. Payment values.
-    paymentDetails.put(MOLPayActivity.mp_amount, "1.10"); // Minimum 1.01
-    paymentDetails.put(MOLPayActivity.mp_order_ID, "orderid123");
-    paymentDetails.put(MOLPayActivity.mp_currency, "MYR");
-    paymentDetails.put(MOLPayActivity.mp_country, "MY");
+    paymentDetails.put(MOLPayActivity.mp_amount, "<1.10>"); // Minimum 1.01
+    paymentDetails.put(MOLPayActivity.mp_order_ID, "<orderid123>");
+    paymentDetails.put(MOLPayActivity.mp_currency, "<MYR>");
+    paymentDetails.put(MOLPayActivity.mp_country, "<MY>");
     
     // Optional, but required payment values. User input will be required when values not passed.
-    paymentDetails.put(MOLPayActivity.mp_channel, "multi"); // Use 'multi' for all available channels option. For individual channel seletion, please refer to https://github.com/MOLPay/molpay-mobile-xdk-examples/blob/master/channel_list.tsv.
+    // Use 'multi' for all available channels option. For individual channel     seletion, please refer to https://github.com/MOLPay/molpay-mobile-xdk-examples/blob/master/channel_list.tsv.
+    paymentDetails.put(MOLPayActivity.mp_channel, "multi");
     paymentDetails.put(MOLPayActivity.mp_bill_description, "billdesc");
     paymentDetails.put(MOLPayActivity.mp_bill_name, "billname");
     paymentDetails.put(MOLPayActivity.mp_bill_email, "email@domain.com");
@@ -174,7 +177,11 @@ HashMap<String, Object> paymentDetails = new HashMap<>();
 ## Start the payment module
 
 ``` 
-startActivityForResult(intent, MOLPayActivity.MOLPayXDK);
+    Intent intent = new Intent(MainActivity.this, MOLPayActivity.class);
+     intent.putExtra(MOLPayActivity.MOLPayPaymentDetails, paymentDetails);
+       startActivityForResult(intent, MOLPayActivity.MOLPayXDK);
+
+
 ```
 
 
@@ -209,6 +216,7 @@ chksum = MD5(mp_merchant_ID + results.msgType + results.txn_ID + results.amount 
 #### Sample Transaction result in JSON String :
 
 ```
+
 {"status_code":"11","amount":"1.01","chksum":"34a9ec11a5b79f31a15176ffbcac76cd","pInstruction":0,"msgType":"C6","paydate":1459240430,"order_id":"3q3rux7dj","err_desc":"","channel":"Credit","app_code":"439187","txn_ID":"6936766"}
 
 ```

@@ -90,7 +90,13 @@ HashMap<String, Object> paymentDetails = new HashMap<>();
     paymentDetails.put(MOLPayActivity.mp_order_ID, "<orderid123>");
     paymentDetails.put(MOLPayActivity.mp_currency, "<MYR>");
     paymentDetails.put(MOLPayActivity.mp_country, "<MY>");
-    
+}
+ ```
+Below are the optional fields, depending on your business preference you may add to the  `var paymentDetails` object for you to use. 
+
+
+```
+  
     // Optional, but required payment values. User input will be required when values not passed.
     // Use 'multi' for all available channels option. For individual channel     seletion, please refer to https://github.com/MOLPay/molpay-mobile-xdk-examples/blob/master/channel_list.tsv.
     paymentDetails.put(MOLPayActivity.mp_channel, "multi");
@@ -170,9 +176,13 @@ HashMap<String, Object> paymentDetails = new HashMap<>();
     // Optional for channels restriction, this option has less priority than mp_allowed_channels.
     String disabledChannels[] = {"credit"};
     paymentDetails.put(MOLPayActivity.mp_disabled_channels, disabledChannels);
-}
-
 ```
+
+For more descriptive explanation on each parameter fields, you can view the provided file below : 
+
+[XDK parameters reference](https://github.com/Naloff67/Mobile-XDK-RazerMS_Flutter/files/14415257/XDK.parameters.reference.-.Sheet1.pdf)
+
+
 
 ## Start the payment module
 
